@@ -290,8 +290,10 @@ As an I/O optimization, **nccopy** has a threshold for the minimum size of non-r
 In the future, use of this threshold and its size may be settable in an option.
 
 @par
-Note that **nccopy** requires variables that share a dimension to also share the chunk size associated with that dimension, but the programming interface has no such restriction.
-If you need to customize chunking for variables independently, you will need to use the library API in a custom utility program.
+The dimension-based form uses the same chunk length for all variables that share a specified dimension.
+To set chunk lengths for one variable, use `-c var:n1,n2,...`, with one length per dimension of `var` in its declared order.
+Repeat `-c` for each variable whose chunking you want to specify independently.
+For example, `-c temp:10,20 -c humidity:5,40` gives two variables that share the same dimensions different chunk shapes.
 
 @par -v *var1,...*
 The output will include data values for the specified variables, in addition to the declarations of all dimensions, variables, and attributes.
