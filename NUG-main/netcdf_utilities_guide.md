@@ -286,14 +286,14 @@ The chunkspec '/' that omits all dimension names and corresponding chunk lengths
 To see the chunking resulting from copying with a chunkspec, use the '-s' option of ncdump on the output file.
 
 @par
-As an I/O optimization, **nccopy** has a threshold for the minimum size of non-record variables that get chunked, currently 8192 bytes.
-In the future, use of this threshold and its size may be settable in an option.
+For variables without an unlimited dimension, **nccopy** normally stores data contiguously if a requested chunk holds fewer than 8192 bytes.
+Use `-M 0` to allow smaller chunks, or `-M n` to set a different minimum chunk size in bytes.
 
 @par
 The dimension-based form uses the same chunk length for all variables that share a specified dimension.
 To set chunk lengths for one variable, use `-c var:n1,n2,...`, with one length per dimension of `var` in its declared order.
 Repeat `-c` for each variable whose chunking you want to specify independently.
-For example, `-c temp:10,20 -c humidity:5,40` gives two variables that share the same dimensions different chunk shapes.
+For example, `-M 0 -c temp:10,20 -c humidity:5,40` gives two variables that share the same dimensions different chunk shapes, even when these chunks are smaller than the default minimum.
 
 @par -v *var1,...*
 The output will include data values for the specified variables, in addition to the declarations of all dimensions, variables, and attributes.
